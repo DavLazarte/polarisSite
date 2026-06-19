@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaris Cooperation Group | Perspectivas</title>
+    <meta name="description" content="Análisis e inteligencia sobre comercio exterior, geopolítica y cooperación internacional.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        /* ── PAGE HERO ───────────────────────────────── */
+        .page-hero {
+            background: linear-gradient(128deg, #000412 0%, #050d2a 55%, #0a1d48 100%);
+            min-height: 52vh;
+            display: flex; flex-direction: column;
+            justify-content: flex-end;
+            padding: 160px 60px 80px;
+            position: relative; overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle, rgba(116,172,223,0.15) 1px, transparent 1px);
+            background-size: 34px 34px;
+            pointer-events: none;
+        }
+        .page-hero-inner { max-width: 1240px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+        .page-kicker {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.62rem; font-weight: 800;
+            letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--sky); margin-bottom: 28px;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .page-kicker::before { content: ''; width: 36px; height: 1.5px; background: var(--sky); border-radius: 2px; }
+        .page-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.8rem, 5vw, 5rem);
+            font-weight: 900; color: white;
+            letter-spacing: -0.04em; line-height: 0.95;
+            margin-bottom: 28px; max-width: 700px;
+        }
+        .page-title span { color: var(--sky); font-style: italic; font-weight: 300; }
+        .page-subtitle {
+            font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.5);
+            max-width: 540px; line-height: 1.8;
+        }
+        .clip-down { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); margin-bottom: -4px; }
+        .clip-up { clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%); margin-top: -4px; }
+
+        /* ── FEATURED ARTICLE ────────────────────────── */
+        .article-featured {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1.5px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-top: 60px;
+            transition: box-shadow 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .article-featured:hover { box-shadow: 0 20px 60px rgba(48,87,190,0.12); }
+        .article-featured-img {
+            background: linear-gradient(135deg, #eaeff9 0%, #c5d5ef 100%);
+            min-height: 360px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .article-featured-img::after {
+            content: 'FEATURED';
+            position: absolute; top: 24px; left: 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.55rem; font-weight: 800;
+            letter-spacing: 0.25em;
+            color: var(--blue); background: white;
+            padding: 6px 14px; border-radius: 50px;
+        }
+        .article-featured-img svg { opacity: 0.15; }
+        .article-featured-body {
+            padding: 52px;
+            display: flex; flex-direction: column;
+            justify-content: center; background: white;
+        }
+        .article-cat {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem; font-weight: 800;
+            letter-spacing: 0.22em; text-transform: uppercase;
+            color: var(--blue); margin-bottom: 18px;
+        }
+        .article-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800; font-size: 1.4rem;
+            color: var(--navy); line-height: 1.25;
+            margin-bottom: 18px;
+        }
+        .article-excerpt {
+            font-size: 0.9rem; font-weight: 300;
+            color: var(--muted); line-height: 1.75;
+            margin-bottom: 32px;
+        }
+        .article-meta {
+            display: flex; align-items: center; gap: 16px;
+        }
+        .article-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem; font-weight: 600;
+            letter-spacing: 0.1em; color: #94a3b8;
+        }
+        .read-more {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem; font-weight: 700;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--blue); text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-left: auto;
+            transition: gap 0.3s;
+        }
+        .article-featured:hover .read-more { gap: 12px; }
+
+        /* ── ARTICLE GRID LIST ───────────────────────── */
+        .articles-list { margin-top: 28px; display: flex; flex-direction: column; gap: 0; }
+        .article-row {
+            display: grid;
+            grid-template-columns: 200px 1fr auto;
+            gap: 36px;
+            padding: 36px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .article-row:first-child { border-top: 1px solid var(--border); }
+        .article-row-thumb {
+            height: 120px;
+            background: linear-gradient(135deg, #eaeff9, #d0ddf4);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .article-row-thumb svg { opacity: 0.2; }
+        .article-row:hover .article-title-sm { color: var(--blue); }
+        .article-title-sm {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700; font-size: 1rem;
+            color: var(--navy); line-height: 1.3;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .article-excerpt-sm {
+            font-size: 0.85rem; font-weight: 300;
+            color: var(--muted); line-height: 1.6;
+        }
+        .article-row-meta {
+            display: flex; flex-direction: column;
+            align-items: flex-end; gap: 10px; flex-shrink: 0;
+        }
+
+        /* ── NEWSLETTER DARK ─────────────────────────── */
+        .newsletter-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+        }
+        .newsletter-form { display: flex; gap: 0; }
+        .newsletter-input {
+            flex: 1; padding: 18px 24px;
+            border: 1.5px solid rgba(255,255,255,0.12);
+            border-right: none;
+            border-radius: 50px 0 0 50px;
+            background: rgba(255,255,255,0.05);
+            color: white; font-family: 'Lato', sans-serif;
+            font-size: 0.9rem; outline: none;
+            transition: border-color 0.3s;
+        }
+        .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+        .newsletter-input:focus { border-color: var(--sky); }
+        .newsletter-btn {
+            padding: 18px 32px;
+            background: var(--blue); color: white;
+            border: none; cursor: pointer;
+            border-radius: 0 50px 50px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem; font-weight: 800;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+        .newsletter-btn:hover { background: var(--sky); }
+
+        @media (max-width: 900px) {
+            .page-hero { padding: 140px 24px 60px; }
+            .article-featured { grid-template-columns: 1fr; }
+            .article-featured-img { min-height: 220px; }
+            .article-row { grid-template-columns: 1fr; }
+            .article-row-thumb { display: none; }
+            .article-row-meta { flex-direction: row; align-items: center; }
+            .newsletter-inner { grid-template-columns: 1fr; gap: 40px; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter-input, .newsletter-btn { border-radius: 12px; border-right: 1.5px solid rgba(255,255,255,0.12); }
+            .newsletter-input { border-right: 1.5px solid rgba(255,255,255,0.12); }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="nav">
+    <a href="index.html" class="nav-brand" id="nav-brand-link">
+        <img src="assets/vectorpolaris-blanco.png" alt="Polaris Cooperation Group" id="nav-logo">
+    </a>
+    <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Quiénes Somos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="news.html" style="color: var(--sky);">Perspectivas</a>
+        <a href="contacto.html">Contacto</a>
+    </div>
+    <div class="nav-right">
+        <div class="lang-toggle">
+            <button class="on" id="btn-es">ES</button>
+            <span>|</span>
+            <button id="btn-en">EN</button>
+        </div>
+        <a href="contacto.html" class="nav-cta">Hablemos</a>
+    </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<div class="page-hero clip-down">
+    <div class="page-hero-inner">
+        <div class="page-kicker fade-up">Perspectivas Polaris</div>
+        <h1 class="page-title fade-up">
+            Análisis e<br>
+            <span>inteligencia global.</span>
+        </h1>
+        <p class="page-subtitle fade-up">
+            Geopolítica, comercio exterior, cooperación internacional y oportunidades
+            de financiamiento: el pulso del sistema internacional desde Buenos Aires.
+        </p>
+    </div>
+</div>
+
+<!-- ── SECCIÓN BLANCA: ARTÍCULO DESTACADO + LISTA ────────────── -->
+<section class="section-white">
+    <div class="inner">
+        <div class="sec-label fade-up">Destacado</div>
+
+        <a href="#" class="article-featured fade-up">
+            <div class="article-featured-img">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1">
+                    <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+            </div>
+            <div class="article-featured-body">
+                <div class="article-cat">Geopolítica</div>
+                <div class="article-title">Oportunidades de financiamiento multilateral para gobiernos locales en 2026</div>
+                <div class="article-excerpt">Cómo los municipios pueden estructurar proyectos atractivos para organismos de crédito internacional. Una guía práctica para equipos de gestión pública.</div>
+                <div class="article-meta">
+                    <span class="article-date">22 MAYO 2026</span>
+                    <span class="read-more">Leer análisis →</span>
+                </div>
+            </div>
+        </a>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 72px; margin-bottom: 4px;">
+            <div class="sec-label" style="margin-bottom: 0;">Últimas Publicaciones</div>
+            <div style="display: flex; gap: 10px;">
+                <button style="padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 50px; background: var(--blue); color: white; font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;">Todos</button>
+                <button style="padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 50px; background: transparent; color: var(--muted); font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.borderColor='var(--blue)';this.style.color='var(--blue)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Geopolítica</button>
+                <button style="padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 50px; background: transparent; color: var(--muted); font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.borderColor='var(--blue)';this.style.color='var(--blue)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Comercio</button>
+            </div>
+        </div>
+
+        <div class="articles-list">
+            <a href="#" class="article-row fade-up">
+                <div class="article-row-thumb">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div>
+                    <div class="article-cat">Comercio Exterior</div>
+                    <div class="article-title-sm">Soft Landing: cómo ingresar a nuevos mercados con bajo riesgo</div>
+                    <div class="article-excerpt-sm">Estrategias para acelerar la expansión hacia Europa y EE.UU. reduciendo la incertidumbre operativa y los costos de entrada.</div>
+                </div>
+                <div class="article-row-meta">
+                    <span class="article-date">18 MAYO 2026</span>
+                    <span class="read-more">Leer →</span>
+                </div>
+            </a>
+            <a href="#" class="article-row fade-up">
+                <div class="article-row-thumb">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                    <div class="article-cat">Casos de Éxito</div>
+                    <div class="article-title-sm">Misión Comercial: conectando el talento local con hubs de decisión global</div>
+                    <div class="article-excerpt-sm">Resultados de nuestra última agenda estratégica organizada en mercados emergentes de alto potencial de crecimiento.</div>
+                </div>
+                <div class="article-row-meta">
+                    <span class="article-date">10 MAYO 2026</span>
+                    <span class="read-more">Leer →</span>
+                </div>
+            </a>
+            <a href="#" class="article-row fade-up">
+                <div class="article-row-thumb">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <div>
+                    <div class="article-cat">Cooperación Internacional</div>
+                    <div class="article-title-sm">Nuevos instrumentos de financiamiento de la UE para América Latina 2026–2030</div>
+                    <div class="article-excerpt-sm">El análisis de los programas Horizonte Europa y CDTI para organizaciones y municipios con proyectos de innovación.</div>
+                </div>
+                <div class="article-row-meta">
+                    <span class="article-date">3 MAYO 2026</span>
+                    <span class="read-more">Leer →</span>
+                </div>
+            </a>
+            <a href="#" class="article-row fade-up">
+                <div class="article-row-thumb">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                </div>
+                <div>
+                    <div class="article-cat">Marco Regulatorio</div>
+                    <div class="article-title-sm">Compliance internacional: lo que deben saber las empresas antes de expandirse a la UE</div>
+                    <div class="article-excerpt-sm">Las nuevas normativas europeas de responsabilidad corporativa y su impacto en empresas de origen latinoamericano.</div>
+                </div>
+                <div class="article-row-meta">
+                    <span class="article-date">2 ABR 2026</span>
+                    <span class="read-more">Leer →</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── SECCIÓN OSCURA: NEWSLETTER ─────────────────────────────── -->
+<section class="section-navy clip-up" style="padding-top: 110px;">
+    <div class="inner">
+        <div class="newsletter-inner">
+            <div>
+                <div class="sec-label light fade-up">Suscribirse</div>
+                <h2 class="sec-h2 white fade-up">El pulso del sistema<br>internacional, en tu inbox.</h2>
+                <p class="sec-p light fade-up" style="margin-top: 20px;">
+                    Análisis semanales, alertas de oportunidades y reportes de mercados emergentes.
+                    Sin ruido: solo lo que importa para expandirse globalmente.
+                </p>
+            </div>
+            <div class="fade-up">
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="su@correo.com">
+                    <button class="newsletter-btn">Suscribirse</button>
+                </div>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.25); margin-top: 14px; font-weight: 300;">Sin spam. Cancelá cuando quieras.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <img src="assets/vectorpolaris-blanco.png" alt="Polaris" class="footer-logo">
+            <p class="footer-tagline">Firma consultora experta en inserción internacional, cooperación y desarrollo de negocios globales. Buenos Aires, Argentina.</p>
+        </div>
+        <div class="footer-col">
+            <h5>Navegación</h5>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Quiénes Somos</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Recursos</h5>
+            <ul>
+                <li><a href="news.html">Perspectivas</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="manual.html" target="_blank">Manual de Marca</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Contacto</h5>
+            <ul>
+                <li><a href="#">Buenos Aires, Argentina</a></li>
+                <li><a href="mailto:info@polariscg.com.ar">info@polariscg.com.ar</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Polaris Cooperation Group. Todos los derechos reservados.</span>
+        <div class="footer-legal">
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
