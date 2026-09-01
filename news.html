@@ -214,6 +214,105 @@
             .newsletter-input, .newsletter-btn { border-radius: 12px; border-right: 1.5px solid rgba(255,255,255,0.12); }
             .newsletter-input { border-right: 1.5px solid rgba(255,255,255,0.12); }
         }
+
+        /* ── FILTROS ─────────────────────────────────── */
+        .filter-btn {
+            padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 50px;
+            background: transparent; color: var(--muted);
+            font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+        .filter-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
+
+        /* ── MODAL ARTÍCULO COMPLETO ─────────────────── */
+        .article-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,4,18,0.78);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            z-index: 2000;
+            display: flex; align-items: center; justify-content: center;
+            padding: 24px;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .article-modal-overlay.open {
+            opacity: 1; pointer-events: all;
+        }
+        .article-modal {
+            background: white;
+            border-radius: 20px;
+            max-width: 780px; width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 52px;
+            position: relative;
+            transform: translateY(28px);
+            transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+            scrollbar-width: thin;
+        }
+        .article-modal-overlay.open .article-modal {
+            transform: translateY(0);
+        }
+        .modal-close {
+            position: absolute; top: 20px; right: 20px;
+            width: 38px; height: 38px;
+            border: 1.5px solid var(--border);
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: var(--muted);
+            transition: all 0.2s; flex-shrink: 0;
+            line-height: 1;
+        }
+        .modal-close:hover { border-color: var(--navy); color: var(--navy); background: #f8fafc; }
+        .modal-cat {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.58rem; font-weight: 800;
+            letter-spacing: 0.24em; text-transform: uppercase;
+            color: var(--blue); margin-bottom: 16px;
+        }
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800; font-size: 1.55rem;
+            color: var(--navy); line-height: 1.2;
+            margin-bottom: 12px; padding-right: 32px;
+        }
+        .modal-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem; font-weight: 600;
+            letter-spacing: 0.1em; color: #94a3b8;
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-body {
+            font-size: 0.93rem; font-weight: 300;
+            color: #334155; line-height: 1.9;
+        }
+        .modal-body p { margin-bottom: 22px; }
+        .modal-body p:last-child { margin-bottom: 0; }
+        .modal-cta {
+            margin-top: 40px;
+            padding: 28px 32px;
+            background: #f0f5ff;
+            border-radius: 14px;
+            border-left: 3px solid var(--blue);
+            font-size: 0.88rem; font-weight: 400;
+            color: var(--muted); line-height: 1.7;
+        }
+        .modal-cta a {
+            color: var(--blue); font-weight: 600;
+            text-decoration: none;
+        }
+        .modal-cta a:hover { text-decoration: underline; }
+        @media (max-width: 600px) {
+            .article-modal { padding: 32px 24px; border-radius: 16px; max-height: 92vh; }
+            .modal-title { font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -259,48 +358,34 @@
     <div class="inner">
         <div class="sec-label fade-up">Destacado</div>
 
-        <a href="#" class="article-featured fade-up">
+        <div class="article-featured fade-up" data-article="soft-landing" data-category="comercio" style="cursor: pointer;">
             <div class="article-featured-img">
                 <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1">
-                    <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
                 </svg>
             </div>
             <div class="article-featured-body">
-                <div class="article-cat">Geopolítica</div>
-                <div class="article-title">Oportunidades de financiamiento multilateral para gobiernos locales en 2026</div>
-                <div class="article-excerpt">Cómo los municipios pueden estructurar proyectos atractivos para organismos de crédito internacional. Una guía práctica para equipos de gestión pública.</div>
+                <div class="article-cat">Comercio Exterior</div>
+                <div class="article-title">Soft Landing: cómo ingresar a nuevos mercados con bajo riesgo</div>
+                <div class="article-excerpt">Estrategias para acelerar la expansión hacia Europa y EE.UU. reduciendo la incertidumbre operativa y los costos de entrada.</div>
                 <div class="article-meta">
-                    <span class="article-date">22 MAYO 2026</span>
+                    <span class="article-date">18 JUNIO 2026</span>
                     <span class="read-more">Leer análisis →</span>
                 </div>
             </div>
-        </a>
+        </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 72px; margin-bottom: 4px;">
             <div class="sec-label" style="margin-bottom: 0;">Últimas Publicaciones</div>
             <div style="display: flex; gap: 10px;">
-                <button style="padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 50px; background: var(--blue); color: white; font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;">Todos</button>
-                <button style="padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 50px; background: transparent; color: var(--muted); font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.borderColor='var(--blue)';this.style.color='var(--blue)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Geopolítica</button>
-                <button style="padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 50px; background: transparent; color: var(--muted); font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.borderColor='var(--blue)';this.style.color='var(--blue)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Comercio</button>
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="geopolitica">Geopolítica</button>
+                <button class="filter-btn" data-filter="comercio">Comercio</button>
             </div>
         </div>
 
         <div class="articles-list">
-            <a href="#" class="article-row fade-up">
-                <div class="article-row-thumb">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                </div>
-                <div>
-                    <div class="article-cat">Comercio Exterior</div>
-                    <div class="article-title-sm">Soft Landing: cómo ingresar a nuevos mercados con bajo riesgo</div>
-                    <div class="article-excerpt-sm">Estrategias para acelerar la expansión hacia Europa y EE.UU. reduciendo la incertidumbre operativa y los costos de entrada.</div>
-                </div>
-                <div class="article-row-meta">
-                    <span class="article-date">18 MAYO 2026</span>
-                    <span class="read-more">Leer →</span>
-                </div>
-            </a>
-            <a href="#" class="article-row fade-up">
+            <div class="article-row fade-up" data-article="mision-comercial" data-category="comercio" style="cursor: pointer;">
                 <div class="article-row-thumb">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
@@ -310,11 +395,11 @@
                     <div class="article-excerpt-sm">Resultados de nuestra última agenda estratégica organizada en mercados emergentes de alto potencial de crecimiento.</div>
                 </div>
                 <div class="article-row-meta">
-                    <span class="article-date">10 MAYO 2026</span>
+                    <span class="article-date">10 JULIO 2026</span>
                     <span class="read-more">Leer →</span>
                 </div>
-            </a>
-            <a href="#" class="article-row fade-up">
+            </div>
+            <div class="article-row fade-up" data-article="financiamiento-ue" data-category="geopolitica" style="cursor: pointer;">
                 <div class="article-row-thumb">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                 </div>
@@ -324,11 +409,11 @@
                     <div class="article-excerpt-sm">El análisis de los programas Horizonte Europa y CDTI para organizaciones y municipios con proyectos de innovación.</div>
                 </div>
                 <div class="article-row-meta">
-                    <span class="article-date">3 MAYO 2026</span>
+                    <span class="article-date">3 AGOSTO 2026</span>
                     <span class="read-more">Leer →</span>
                 </div>
-            </a>
-            <a href="#" class="article-row fade-up">
+            </div>
+            <div class="article-row fade-up" data-article="compliance" data-category="geopolitica" style="cursor: pointer;">
                 <div class="article-row-thumb">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3057be" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
                 </div>
@@ -338,10 +423,10 @@
                     <div class="article-excerpt-sm">Las nuevas normativas europeas de responsabilidad corporativa y su impacto en empresas de origen latinoamericano.</div>
                 </div>
                 <div class="article-row-meta">
-                    <span class="article-date">2 ABR 2026</span>
+                    <span class="article-date">2 SEPTIEMBRE 2026</span>
                     <span class="read-more">Leer →</span>
                 </div>
-            </a>
+            </div>
         </div>
     </div>
 </section>
@@ -368,6 +453,18 @@
         </div>
     </div>
 </section>
+
+<!-- ── MODAL ARTÍCULO COMPLETO ──────────────────────────────── -->
+<div class="article-modal-overlay" id="articleModal" role="dialog" aria-modal="true">
+    <div class="article-modal">
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+        <div class="modal-cat" id="modalCat"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-date" id="modalDate"></div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-cta" id="modalCta"></div>
+    </div>
+</div>
 
 <!-- ── FOOTER ─────────────────────────────────────────────────── -->
 <footer>
@@ -410,5 +507,124 @@
 </footer>
 
 <script src="assets/main.js"></script>
+<script>
+// ── CONTENIDO COMPLETO DE ARTÍCULOS ──────────────────────────
+const articles = {
+    'soft-landing': {
+        cat: 'Comercio Exterior',
+        title: 'Soft Landing: cómo ingresar a nuevos mercados con bajo riesgo',
+        date: '18 DE JUNIO 2026',
+        body: `
+            <p>Entrar a un mercado nuevo sin estructura propia en destino es uno de los mayores riesgos que enfrenta una empresa en su proceso de internacionalización: errores regulatorios, sobrecostos logísticos y decisiones tomadas sin información local pueden frenar un proyecto antes de que arranque.</p>
+            <p>El soft landing es la estrategia que resuelve ese problema. Consiste en apoyarse en una estructura ya instalada en el mercado de destino —socios, oficinas, redes comerciales y conocimiento regulatorio— para operar sin necesidad de radicarse de forma permanente desde el primer día. Esto permite validar el mercado, generar las primeras ventas o alianzas, y recién después decidir si la inversión en presencia física está justificada.</p>
+            <p>En Polaris trabajamos el soft landing en dos direcciones: acompañamos a empresas y organizaciones de Tucumán y el NOA que buscan proyectar sus productos o servicios hacia Europa y Estados Unidos, y también recibimos actores internacionales que necesitan aterrizar en Argentina y Sudamérica. En ambos casos, el trabajo arranca con inteligencia de mercado y mapeo de actores, y avanza hacia la vinculación concreta con socios estratégicos en destino.</p>
+        `,
+        cta: '¿Tu empresa está evaluando dar el salto a un mercado nuevo? <a href="contacto.html">Conversemos</a> sobre cuál es la estrategia de entrada con menor riesgo para tu caso.'
+    },
+    'mision-comercial': {
+        cat: 'Casos de Éxito',
+        title: 'Misión Comercial: conectando el talento local con hubs de decisión global',
+        date: '10 DE JULIO 2026',
+        body: `
+            <p>Una misión comercial bien diseñada no es un viaje institucional: es una agenda de reuniones construida a medida, con objetivos claros y actores previamente validados. Esa es la diferencia entre una misión que genera vínculos reales y una que solo deja tarjetas personales.</p>
+            <p>En nuestra última misión, acompañamos a un grupo de organizaciones del NOA en una agenda de encuentros con centros de decisión estratégica en mercados de alto potencial. El trabajo previo —mapeo de actores, validación de intereses mutuos y preparación de cada reunión— fue lo que permitió que cada encuentro tuviera un propósito concreto: desde la búsqueda de financiamiento hasta la identificación de socios comerciales.</p>
+            <p>El resultado no se mide en la cantidad de reuniones, sino en la calidad de los vínculos que quedan activos después del viaje. Ese es el estándar con el que diseñamos cada misión comercial: que el talento local llegue a la mesa correcta, con la información correcta, en el momento correcto.</p>
+        `,
+        cta: '¿Tu organización está evaluando participar de una misión comercial? <a href="contacto.html">Te contamos</a> cómo diseñamos una agenda a medida de tus objetivos.'
+    },
+    'financiamiento-ue': {
+        cat: 'Cooperación Internacional',
+        title: 'Nuevos instrumentos de financiamiento de la UE para América Latina 2026–2030',
+        date: '3 DE AGOSTO 2026',
+        body: `
+            <p>La Comisión Europea aprobó el nuevo programa de trabajo de Horizonte Europa para el período 2026–2027, con más de 14.000 millones de euros destinados a investigación e innovación. Lo relevante para nuestra región: el programa es, por defecto, abierto al mundo, lo que permite que universidades, empresas, municipios y organizaciones de América Latina participen —principalmente a través de consorcios— en la mayoría de las convocatorias.</p>
+            <p>Entre las líneas más activas para la región se destacan los clusters de digitalización e industria, clima y energía, y bioeconomía y recursos naturales, además de programas específicos de cooperación birregional como el EU-LAC Social Accelerator, orientado a innovación social e inclusión. También continúan abiertas las líneas de movilidad y formación de capacidades (Acciones Marie Skłodowska-Curie), clave para fortalecer equipos técnicos locales.</p>
+            <p>Para gobiernos subnacionales y organizaciones de la región, el desafío no es la disponibilidad de fondos —hay financiamiento genuino disponible— sino la capacidad de identificar la convocatoria correcta, armar el consorcio adecuado y presentar una postulación competitiva dentro de los plazos, que suelen ser acotados.</p>
+        `,
+        cta: '¿Tu organización tiene un proyecto que podría encajar en estas convocatorias? En Polaris <a href="contacto.html">identificamos la línea correcta y gestionamos la postulación</a> de punta a punta.'
+    },
+    'compliance': {
+        cat: 'Marco Regulatorio',
+        title: 'Compliance internacional: lo que deben saber las empresas antes de expandirse a la UE',
+        date: '2 DE SEPTIEMBRE 2026',
+        body: `
+            <p>En febrero de 2026 la Unión Europea aprobó la Directiva Ómnibus I, que simplifica de forma significativa dos normas clave para cualquier empresa que quiera operar u operar con socios en el mercado europeo: la CSRD (información corporativa en sostenibilidad) y la CSDDD (diligencia debida en sostenibilidad).</p>
+            <p>Los umbrales de aplicación subieron considerablemente: la obligación de reportar bajo CSRD ahora alcanza a empresas con más de 1.000 empleados y 450 millones de euros de facturación (aplicable desde ejercicios que comiencen en 2027), mientras que la diligencia debida bajo CSDDD queda reservada a empresas con más de 5.000 empleados y 1.500 millones de euros de facturación mundial, con aplicación recién a partir de julio de 2029.</p>
+            <p>También se simplificó el alcance: la evaluación exhaustiva ahora se limita a proveedores de primer nivel, y la frecuencia de revisión pasó de anual a cada cinco años.</p>
+            <p>¿Qué significa esto para una pyme argentina que exporta a Europa? En términos directos, la mayoría de las empresas de nuestra región no van a estar obligadas a cumplir estas normas de forma directa. Pero sí es probable que, si formás parte de la cadena de valor de una empresa europea grande, te pidan información alineada a estos estándares como condición para seguir siendo proveedor. Conocer el marco con anticipación es lo que permite negociar esa relación desde una posición informada, en lugar de reaccionar tarde.</p>
+        `,
+        cta: '¿Tu empresa exporta o planea exportar a la UE? <a href="contacto.html">Te ayudamos</a> a entender qué te van a pedir tus socios europeos y cómo prepararte con tiempo.'
+    }
+};
+
+// ── LÓGICA DEL MODAL ─────────────────────────────────────────
+const overlay  = document.getElementById('articleModal');
+const modalCat  = document.getElementById('modalCat');
+const modalTitle = document.getElementById('modalTitle');
+const modalDate  = document.getElementById('modalDate');
+const modalBody  = document.getElementById('modalBody');
+const modalCta   = document.getElementById('modalCta');
+
+function openModal(key) {
+    const a = articles[key];
+    if (!a) return;
+    modalCat.textContent   = a.cat;
+    modalTitle.textContent = a.title;
+    modalDate.textContent  = a.date;
+    modalBody.innerHTML    = a.body;
+    modalCta.innerHTML     = a.cta;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // scroll modal to top
+    overlay.querySelector('.article-modal').scrollTop = 0;
+}
+
+function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// Delegación de eventos en todos los elementos con data-article
+document.addEventListener('click', function(e) {
+    const trigger = e.target.closest('[data-article]');
+    if (trigger) {
+        e.preventDefault();
+        openModal(trigger.dataset.article);
+        return;
+    }
+    // Cerrar al hacer clic fuera del modal o en el botón X
+    if (e.target === overlay || e.target.id === 'modalClose' || e.target.closest('#modalClose')) {
+        closeModal();
+    }
+});
+
+// Cerrar con Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+});
+
+// ── LÓGICA DE FILTROS ─────────────────────────────────────────
+const filterBtns = document.querySelectorAll('.filter-btn');
+const allArticles = document.querySelectorAll('[data-category]');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Remover activo de todos
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Agregar activo al seleccionado
+        btn.classList.add('active');
+        
+        const filterValue = btn.getAttribute('data-filter');
+        
+        allArticles.forEach(article => {
+            if (filterValue === 'all' || article.getAttribute('data-category') === filterValue) {
+                article.style.display = ''; // Restaura el display original (grid/flex)
+            } else {
+                article.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
 </body>
 </html>
